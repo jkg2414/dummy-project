@@ -84,6 +84,14 @@ def get_phase1_days():
                 current_year += 1
             continue
 
+        # ~30% chance of skipping the entire month (more empty months)
+        if random.random() < 0.30:
+            current_month += 1
+            if current_month > 12:
+                current_month = 1
+                current_year += 1
+            continue
+
         weekends = [d for d in month_days if d.weekday() >= 5]
         weekdays = [d for d in month_days if d.weekday() < 5]
 
@@ -126,7 +134,7 @@ def get_phase2_days():
                 current_year += 1
             continue
 
-        target = min(20, len(month_days))
+        target = min(10, len(month_days))
         chosen = random.sample(month_days, target)
         days.extend(sorted(chosen))
 
